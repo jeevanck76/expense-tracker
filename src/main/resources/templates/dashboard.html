@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 8px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin-top: 10px;
+        }
+        td, th {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        button {
+            margin-top: 10px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+        #newTracker {
+            margin-top: 15px;
+            display: none;
+            padding: 10px;
+            border: 1px solid #ccc;
+            width: 300px;
+            background: #fafafa;
+        }
+    </style>
+    <script>
+        function toggleForm() {
+            const f = document.getElementById('newTracker');
+            f.style.display = f.style.display === 'none' ? 'block' : 'none';
+        }
+    </script>
+</head>
+<body>
+<h1>Dashboard</h1>
+
+<p>
+    Logged in as <strong th:text="${user.username}"></strong>.
+    Salary: <span th:text="${user.salaryAbove} ? '>= 75000' : '< 75000'"></span>
+</p>
+
+<h2>Your expenses</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Amount Spent</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="t : ${trackers}">
+            <td th:text="${t.name}"></td>
+            <td th:text="${t.amount}"></td>
+        </tr>
+    </tbody>
+</table>
+
+<button onclick="toggleForm()">Add new expense</button>
+
+<div id="newTracker">
+    <form th:action="@{/trackers}" method="post">
+        <label>Name:
+            <input type="text" name="name" required />
+        </label>
+        <label>Amount Spent:
+            <input type="number" name="amount" step="0.01" required />
+        </label>
+        <button type="submit">Add Expense</button>
+    </form>
+</div>
+
+<p><a th:href="@{/logout}">Logout</a></p>
+</body>
+</html>
